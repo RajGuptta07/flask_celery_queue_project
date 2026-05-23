@@ -26,25 +26,25 @@ Features implemented:
 
 # Project Structure
 
-project/
+Flask_Rabbitmq_wworker_system/
 
 ├── app.py
 
-├── worker.py
-
-├── producer.py
-
-├── models.py
+├── config.py
 
 ├── extensions.py
 
-├── config.py
+├── models.py
 
-├── requirements.txt
+├── producer.py
 
 ├── README.md
 
+├── requirements.txt
+
 ├── route_mobile_assignment.postman_collection.json
+
+├── worker.py
 
 
 
@@ -61,7 +61,7 @@ http://localhost:15672
 ## Setup Instructions
 
 1) Clone Repository
-git clone <repo_url>
+git clone (https://github.com/RajGuptta07/flask_celery_queue_project.git)
 
 2) Create Virtual Environment
 Windows :- python -m venv venv
