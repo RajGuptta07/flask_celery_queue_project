@@ -65,25 +65,31 @@ git clone (https://github.com/RajGuptta07/flask_celery_queue_project.git)
 
 2) Create Virtual Environment
 Windows :- python -m venv venv
-Activate Virtual Environment: venv\Scripts\activate
+
+Activate Virtual Environment using:- venv\Scripts\activate
 
 3) Install Dependencies
 
-pip install -r requirements.txt
+  pip install -r requirements.txt
 
 4) Start RabbitMQ
-Using Docker
+Using Docker :-
+
 docker run -d --name rabbitmq -p 5672:5672 -p 15672:15672 rabbitmq:3-management
 
-5) Run Flask Application
+5) Run Flask Application :- 
 python app.py
 
-6) Run Celery Worker
+6) Run Celery Worker 
+
 Open new terminal and activate virtual environment again.
+
 Run :- celery -A worker worker --pool=solo --loglevel=info
 
 7) Testing APIs
-Import the following Postman collection into Postman:
+
+Import the following Postman collection into Postman:-
+
 route_mobile_assignment.postman_collection.json
 
 Then test:
