@@ -23,35 +23,48 @@ Features implemented:
 - Requests
 - ThreadPoolExecutor
 
-
 # Project Structure
 
-Flask_Rabbitmq_wworker_system/
-
+```text
+Flask_RabbitMQ_Worker_System/
+│
 ├── app.py
-
-├── config.py
-
-├── extensions.py
-
-├── models.py
-
-├── producer.py
-
-├── README.md
-
-├── requirements.txt
-
-├── route_mobile_assignment.postman_collection.json
-
+│  
+│
 ├── worker.py
+│  
+│
+├── producer.py
+│  
+│
+├── models.py
+│  
+│
+├── extensions.py
+│  
+│
+├── config.py
+│  
+│
+├── requirements.txt
+│  
+│
+├── README.md
+│   
+│
+├── route_mobile_assignment.postman_collection.json
+│   
+│
+└── instance/
+  
+```
 
 
 
 
 # RabbitMQ Queue
 
-Queue Name:
+Queue Name: -
 item_queue
 
 RabbitMQ Dashboard:
@@ -60,39 +73,85 @@ http://localhost:15672
 
 ## Setup Instructions
 
-1) Clone Repository
-git clone (https://github.com/RajGuptta07/flask_celery_queue_project.git)
+### 1. Clone Repository
 
-2) Create Virtual Environment
-Windows :- python -m venv venv
+```bash
+git clone https://github.com/RajGuptta07/flask_celery_queue_project.git
+```
 
-Activate Virtual Environment using:- venv\Scripts\activate
+---
 
-3) Install Dependencies
+### 2. Create Virtual Environment
 
-  pip install -r requirements.txt
+#### Windows
 
-4) Start RabbitMQ
-Using Docker :-
+```bash
+python -m venv venv
+```
 
+Activate Virtual Environment:
+
+```bash
+venv\Scripts\activate
+```
+
+---
+
+### 3. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+
+### 4. Start RabbitMQ Using Docker
+
+```bash
 docker run -d --name rabbitmq -p 5672:5672 -p 15672:15672 rabbitmq:3-management
+```
 
-5) Run Flask Application :- 
+---
+
+### 5. Run Flask Application
+
+```bash
 python app.py
+```
 
-6) Run Celery Worker 
+---
+
+### 6. Run Celery Worker
 
 Open new terminal and activate virtual environment again.
 
-Run :- celery -A worker worker --pool=solo --loglevel=info
+```bash
+celery -A worker worker --pool=solo --loglevel=info
+```
 
-7) Testing APIs
+---
 
-Import the following Postman collection into Postman:-
 
-route_mobile_assignment.postman_collection.json
+### 7. Testing APIs
 
-Then test:
+Import Postman collection:
 
-POST /items
-GET /test
+```text
+route_mobile_api_endpoint.postman_collection.json
+```
+
+Test APIs:
+- POST /items
+- GET /test
+
+
+# We can use DB Browser (SQLite) to check the status of our tables.
+
+```Database Without Running Celery Worker```
+
+![alt text](<Screenshot 2026-05-24 055325.png>)
+
+```Database after running ccelery```
+
+![alt text](<Screenshot 2026-05-24 055639.png>)
